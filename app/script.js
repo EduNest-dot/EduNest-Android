@@ -21,7 +21,7 @@
       name: "Physics Wallah", logo: "PW", css: "pw",
       servers: [
         { name: "Server 1", url: "https://pw.delta-verse.xyz/study/batches" },
-        { name: "Server 2", url: "" },
+        { name: "Server 2", url: "https://stream.aryavidya.cc/#/batches" },
         { name: "Server 3", url: "" },
         { name: "Server 4", url: "" },
         { name: "Server 5", url: "" }
