@@ -1,35 +1,38 @@
+
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Adaptive icon foreground: sun + content bars (Silicon).
-     108dp canvas, ink kept inside the 66dp safe circle. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
 
-    <!-- sun -->
+    <!-- Left leaf -->
     <path
-        android:fillColor="#F4FBFF"
-        android:pathData="M27.40,52.10 A26.60,26.60 0 0 1 80.60,52.10 Z" />
+        android:fillColor="#E6A23C"
+        android:pathData="M51,48 C35,45 27,35 28,25 C42,24 51,33 53,46 Z" />
 
-    <!-- bar 1 -->
+    <!-- Right leaf -->
     <path
-        android:fillColor="#E6FFFFFF"
-        android:pathData="M29.30,55.90 H78.70 A1.90,1.90 0 0 1 80.60,57.80 V57.80 A1.90,1.90 0 0 1 78.70,59.70 H29.30 A1.90,1.90 0 0 1 27.40,57.80 V57.80 A1.90,1.90 0 0 1 29.30,55.90 Z" />
+        android:fillColor="#E6A23C"
+        android:pathData="M55,46 C57,29 68,20 81,20 C82,35 72,45 55,50 Z" />
 
-    <!-- bar 2 -->
+    <!-- Left book page -->
     <path
-        android:fillColor="#BFFFFFFF"
-        android:pathData="M33.10,63.50 H74.90 A1.90,1.90 0 0 1 76.80,65.40 V65.40 A1.90,1.90 0 0 1 74.90,67.30 H33.10 A1.90,1.90 0 0 1 31.20,65.40 V65.40 A1.90,1.90 0 0 1 33.10,63.50 Z" />
+        android:fillColor="#292B2D"
+        android:pathData="M51,53 C41,43 28,42 20,45 L20,76 C32,72 43,75 53,83 Z" />
 
-    <!-- bar 3 -->
+    <!-- Right book page -->
     <path
-        android:fillColor="#8CFFFFFF"
-        android:pathData="M38.80,71.10 H69.20 A1.90,1.90 0 0 1 71.10,73.00 V73.00 A1.90,1.90 0 0 1 69.20,74.90 H38.80 A1.90,1.90 0 0 1 36.90,73.00 V73.00 A1.90,1.90 0 0 1 38.80,71.10 Z" />
+        android:fillColor="#292B2D"
+        android:pathData="M57,53 C67,43 80,42 88,45 L88,76 C76,72 65,75 55,83 Z" />
 
-    <!-- bar 4 -->
+    <!-- Book lower curve -->
     <path
-        android:fillColor="#59FFFFFF"
-        android:pathData="M44.50,78.70 H63.50 A1.90,1.90 0 0 1 65.40,80.60 V80.60 A1.90,1.90 0 0 1 63.50,82.50 H44.50 A1.90,1.90 0 0 1 42.60,80.60 V80.60 A1.90,1.90 0 0 1 44.50,78.70 Z" />
+        android:fillColor="#292B2D"
+        android:pathData="M20,78 C33,82 44,82 54,88 C64,82 75,82 88,78 C80,91 66,94 54,94 C42,94 28,91 20,78 Z" />
 
+    <!-- Center fold -->
+    <path
+        android:fillColor="#E6A23C"
+        android:pathData="M52,51 L54,51 L54,85 L52,85 Z" />
 </vector>
