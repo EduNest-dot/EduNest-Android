@@ -631,4 +631,56 @@ public class MainActivity extends Activity {
 
         if (requestCode == REQ_MEDIA) {
 
-            if (pendingMedia
+            
+            if (pendingMediaRequest != null) {
+                boolean granted = true;
+
+                for (int result : grantResults) {
+                    if (result != PackageManager.PERMISSION_GRANTED) {
+                        granted = false;
+                        break;
+                    }
+                }
+
+                if (granted) {
+                    pendingMediaRequest.grant(
+                            pendingMediaRequest.getResources());
+                } else {
+                    pendingMediaRequest.deny();
+                }
+
+                pendingMediaRequest = null;
+            }
+
+        } else if (requestCode == REQ_LOCATION) {
+
+            if (pendingGeoCallback != null) {
+                boolean granted =
+                        has(Manifest.permission.ACCESS_FINE_LOCATION)
+                        || has(Manifest.permission.ACCESS_COARSE_LOCATION);
+
+                pendingGeoCallback.invoke(
+                        pendingGeoOrigin, granted, false);
+
+                pendingGeoCallback = null;
+                pendingGeoOrigin = null;
+            }
+
+        } else if (requestCode == REQ_DOWNLOAD) {
+
+            if (grantResults.length > 0
+                    && grantResults[0] == PackageManager.PERMISSION_GRANTED
+                    && pendingDownloadUrl != null) {
+                enqueueDownload(pendingDownloadUrl);
+            } else {
+                toast("Storage permission denied");
+            }
+
+            pendingDownloadUrl = null;
+        }
+
+        super.onRequestPermissionsResult(
+                requestCode, permissions, grantResults);
+    }
+}
+
