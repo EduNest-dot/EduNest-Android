@@ -1,4 +1,5 @@
-name: Build APK
+
+name: Build EduNest APK
 
 on:
   push:
@@ -27,7 +28,7 @@ jobs:
         with:
           gradle-version: 8.7
 
-      - name: Generate Gradle build files (legacy layout)
+      - name: Generate Gradle build files
         run: |
           cat > settings.gradle <<'EOF'
           pluginManagement {
@@ -44,15 +45,18 @@ jobs:
                   mavenCentral()
               }
           }
-          rootProject.name = "Silicon"
+          rootProject.name = "EduNest"
           include(":app")
           EOF
+
           cat > build.gradle <<'EOF'
           plugins {
               id("com.android.application") version "8.5.2" apply false
           }
           EOF
+
           mkdir -p app
+
           cat > app/build.gradle <<'EOF'
           plugins {
               id("com.android.application")
@@ -94,14 +98,15 @@ jobs:
         run: |
           sed -i 's/android:minSdkVersion="12"/android:minSdkVersion="23"/' AndroidManifest.xml
           sed -i 's/android:targetSdkVersion="27"/android:targetSdkVersion="34"/' AndroidManifest.xml
-          cat AndroidManifest.xml
 
-      - run: gradle :app:assembleDebug
+      - name: Build APK
+        run: gradle :app:assembleDebug
 
       - name: Rename APK
-        run: mv app/build/outputs/apk/debug/app-debug.apk app/build/outputs/apk/debug/Silicon.apk
+        run: mv app/build/outputs/apk/debug/app-debug.apk app/build/outputs/apk/debug/EduNest.apk
 
       - uses: actions/upload-artifact@v4
         with:
-          name: Silicon
-          path: app/build/outputs/apk/debug/Silicon.apk
+          name: EduNest
+          path: app/build/outputs/apk/debug/EduNest.apk
+          
