@@ -682,5 +682,35 @@ public class MainActivity extends Activity {
         super.onRequestPermissionsResult(
                 requestCode, permissions, grantResults);
     }
+
+    private class Bridge {
+
+        @JavascriptInterface
+        public void vibrate(int durationMs) {
+            try {
+                Vibrator vibrator =
+                        (Vibrator) getSystemService(VIBRATOR_SERVICE);
+
+                if (vibrator == null || !vibrator.hasVibrator()) {
+                    return;
+                }
+
+                long duration = Math.max(1, Math.min(durationMs, 1000));
+
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                    vibrator.vibrate(
+                            VibrationEffect.createOneShot(
+                                    duration,
+                                    VibrationEffect.DEFAULT_AMPLITUDE
+                            )
+                    );
+                } else {
+                    vibrator.vibrate(duration);
+                }
+
+            } catch (Exception ignored) {
+            }
+        }
+    }
 }
 
