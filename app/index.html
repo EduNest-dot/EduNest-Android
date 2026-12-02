@@ -1,216 +1,291 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#f5f0e7">
-<title>EduNest</title>
-<link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f0e7">
+  <meta name="description" content="EduNest - Your personal learning space.">
+  <title>EduNest | Learn Without Limits</title>
+  <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
+  <div class="app-shell">
 
-<div class="app-shell">
+    <header class="app-header">
+      <a class="brand" href="#" aria-label="EduNest Home">
+        <span class="brand-mark">E</span>
+        <span class="brand-name">Edu<span>Nest</span></span>
+      </a>
+      <button class="profile-button" id="profileButton" aria-label="Open settings">
+        <span>✦</span>
+      </button>
+    </header>
 
-  <header class="app-header">
-    <a class="brand" href="#">
-      <span class="brand-mark">E</span>
-      <span>Edu<span>Nest</span></span>
-    </a>
-    <button class="profile-button" id="profileButton" aria-label="Profile">✦</button>
-  </header>
+    <main id="appContent">
 
-  <main id="appContent">
+      <!-- HOME PAGE -->
+      <section class="page active" id="homePage">
 
-    <!-- HOME -->
-    <section class="page active" id="homePage">
-
-      <div class="welcome">
-        <span class="eyebrow">YOUR PERSONAL LEARNING SPACE</span>
-        <h1>Learn More.<br><span>Become More.</span></h1>
-        <p>Everything you need to explore your learning journey, all in one place.</p>
-      </div>
-
-      <div class="search-box">
-        <span>⌕</span>
-        <input id="platformSearch" type="search"
-          placeholder="Search learning platforms...">
-      </div>
-
-      <div class="featured-card">
-        <div>
-          <span class="featured-label">THE EDUNEST EXPERIENCE</span>
-          <h2>Your learning.<br>Your destination.</h2>
-          <p>Explore multiple study destinations.</p>
-          <button id="exploreButton" class="featured-button">
-            Explore now ↗
+        <section class="welcome">
+          <span class="eyebrow"><span class="eyebrow-dot"></span> YOUR PERSONAL LEARNING SPACE</span>
+          <h1>Make learning<br><span>limitless.</span></h1>
+          <p>All your learning destinations, together in one simple space. Choose a platform and continue your journey.</p>
+          <button id="exploreButton" class="welcome-cta">
+            Explore platforms <span>↗</span>
           </button>
-        </div>
-        <div class="featured-symbol">E</div>
-      </div>
+        </section>
 
-      <div class="section-title">
-        <div>
-          <span class="eyebrow">DISCOVER</span>
-          <h2>Your Platforms</h2>
-        </div>
-        <span class="platform-count" id="platformCount">08 PLATFORMS</span>
-      </div>
-
-      <div class="platform-grid" id="platformGrid">
-
-        <button class="platform-card" data-platform="pw">
-          <span class="platform-logo pw">PW</span>
-          <strong>Physics Wallah</strong>
-          <small>Explore servers ↗</small>
-        </button>
-
-        <button class="platform-card" data-platform="unacademy">
-          <span class="platform-logo ua">UA</span>
-          <strong>Unacademy</strong>
-          <small>Explore servers ↗</small>
-        </button>
-
-        <button class="platform-card" data-platform="vedantu">
-          <span class="platform-logo ved">V</span>
-          <strong>Vedantu</strong>
-          <small>Explore servers ↗</small>
-        </button>
-
-        <button class="platform-card" data-platform="khan">
-          <span class="platform-logo khan">K</span>
-          <strong>Khan Academy</strong>
-          <small>Explore servers ↗</small>
-        </button>
-
-        <button class="platform-card" data-platform="doubtnut">
-          <span class="platform-logo doubt">D</span>
-          <strong>Doubtnut</strong>
-          <small>Explore servers ↗</small>
-        </button>
-
-        <button class="platform-card" data-platform="adda">
-          <span class="platform-logo adda">A</span>
-          <strong>Adda247</strong>
-          <small>Explore servers ↗</small>
-        </button>
-
-        <button class="platform-card" data-platform="ncert">
-          <span class="platform-logo ncert">N</span>
-          <strong>NCERT</strong>
-          <small>Explore resources ↗</small>
-        </button>
-
-        <button class="platform-card" data-platform="more">
-          <span class="platform-logo more">+</span>
-          <strong>More Platforms</strong>
-          <small>Coming soon ↗</small>
-        </button>
-
-      </div>
-
-      <div class="quote-card">
-        <span>✦ A LITTLE REMINDER</span>
-        <h2>Small steps today.<br>Big achievements tomorrow.</h2>
-        <p>Keep learning. Keep growing.</p>
-      </div>
-
-    </section>
-
-    <!-- SAVED -->
-    <section class="page" id="savedPage">
-      <span class="eyebrow">YOUR COLLECTION</span>
-      <h1 class="page-heading">Saved <span>Platforms.</span></h1>
-      <p class="page-description">Your favourite learning destinations in one place.</p>
-      <div id="savedList" class="saved-list"></div>
-      <div id="emptySaved" class="empty-state">
-        <span>♡</span>
-        <h2>Nothing saved yet</h2>
-        <p>Save your favourite platforms to find them here.</p>
-      </div>
-    </section>
-
-    <!-- SETTINGS -->
-    <section class="page" id="settingsPage">
-      <span class="eyebrow">PERSONALIZE YOUR EXPERIENCE</span>
-      <h1 class="page-heading">App <span>Settings.</span></h1>
-
-      <div class="settings-card">
-        <div class="setting-row">
-          <div>
-            <strong>Appearance</strong>
-            <small>Follow your device theme</small>
+        <section class="search-section" aria-label="Search platforms">
+          <div class="search-box">
+            <span class="search-icon">⌕</span>
+            <input id="platformSearch" type="search" placeholder="Search your learning platform..." autocomplete="off">
+            <span class="search-hint">⌕</span>
           </div>
-          <select id="themeSelect">
-            <option value="system">Automatic</option>
-            <option value="light">Light</option>
-            <option value="dark">Dark</option>
-          </select>
-        </div>
+        </section>
 
-        <div class="setting-row">
-          <div>
-            <strong>App name</strong>
-            <small>Your learning companion</small>
+        <section class="featured-card">
+          <div class="featured-orbit orbit-one"></div>
+          <div class="featured-orbit orbit-two"></div>
+          <div class="featured-content">
+            <span class="featured-label">THE EDUNEST EXPERIENCE</span>
+            <h2>One place.<br>More possibilities.</h2>
+            <p>Your next learning destination is just a tap away.</p>
           </div>
-          <span>EduNest</span>
-        </div>
-
-        <div class="setting-row">
-          <div>
-            <strong>Version</strong>
-            <small>Application information</small>
+          <div class="featured-emblem" aria-hidden="true">
+            <span>E</span>
+            <i>✦</i>
           </div>
-          <span>1.0.0</span>
+          <div class="featured-bottom">
+            <span>LEARN</span><b>•</b><span>EXPLORE</span><b>•</b><span>GROW</span>
+          </div>
+        </section>
+
+        <section class="platform-section" id="platformSection">
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow">YOUR STUDY DESTINATIONS</span>
+              <h2>Explore platforms<span>.</span></h2>
+            </div>
+            <span class="platform-count" id="platformCount">08 PLATFORMS</span>
+          </div>
+
+          <div class="platform-grid" id="platformGrid">
+
+            <button class="platform-card" type="button" data-platform="pw">
+              <span class="card-topline">
+                <span class="platform-logo pw">PW</span>
+                <span class="card-arrow">↗</span>
+              </span>
+              <span class="card-copy">
+                <strong>Physics Wallah</strong>
+                <small>Explore learning servers</small>
+              </span>
+              <span class="card-action">Explore platform <span>→</span></span>
+            </button>
+
+            <button class="platform-card" type="button" data-platform="unacademy">
+              <span class="card-topline">
+                <span class="platform-logo ua">UA</span>
+                <span class="card-arrow">↗</span>
+              </span>
+              <span class="card-copy">
+                <strong>Unacademy</strong>
+                <small>Explore learning servers</small>
+              </span>
+              <span class="card-action">Explore platform <span>→</span></span>
+            </button>
+
+            <button class="platform-card" type="button" data-platform="vedantu">
+              <span class="card-topline">
+                <span class="platform-logo ved">V</span>
+                <span class="card-arrow">↗</span>
+              </span>
+              <span class="card-copy">
+                <strong>Vedantu</strong>
+                <small>Explore learning servers</small>
+              </span>
+              <span class="card-action">Explore platform <span>→</span></span>
+            </button>
+
+            <button class="platform-card" type="button" data-platform="khan">
+              <span class="card-topline">
+                <span class="platform-logo khan">K</span>
+                <span class="card-arrow">↗</span>
+              </span>
+              <span class="card-copy">
+                <strong>Khan Academy</strong>
+                <small>Explore learning servers</small>
+              </span>
+              <span class="card-action">Explore platform <span>→</span></span>
+            </button>
+
+            <button class="platform-card" type="button" data-platform="doubtnut">
+              <span class="card-topline">
+                <span class="platform-logo doubt">D</span>
+                <span class="card-arrow">↗</span>
+              </span>
+              <span class="card-copy">
+                <strong>Doubtnut</strong>
+                <small>Explore learning servers</small>
+              </span>
+              <span class="card-action">Explore platform <span>→</span></span>
+            </button>
+
+            <button class="platform-card" type="button" data-platform="adda">
+              <span class="card-topline">
+                <span class="platform-logo adda">A</span>
+                <span class="card-arrow">↗</span>
+              </span>
+              <span class="card-copy">
+                <strong>Adda247</strong>
+                <small>Explore learning servers</small>
+              </span>
+              <span class="card-action">Explore platform <span>→</span></span>
+            </button>
+
+            <button class="platform-card" type="button" data-platform="ncert">
+              <span class="card-topline">
+                <span class="platform-logo ncert">N</span>
+                <span class="card-arrow">↗</span>
+              </span>
+              <span class="card-copy">
+                <strong>NCERT</strong>
+                <small>Explore study resources</small>
+              </span>
+              <span class="card-action">Explore resources <span>→</span></span>
+            </button>
+
+            <button class="platform-card" type="button" data-platform="more">
+              <span class="card-topline">
+                <span class="platform-logo more">+</span>
+                <span class="card-arrow">↗</span>
+              </span>
+              <span class="card-copy">
+                <strong>More Platforms</strong>
+                <small>Discover what's next</small>
+              </span>
+              <span class="card-action">Coming soon <span>→</span></span>
+            </button>
+
+          </div>
+          <p class="no-results" id="noResults" hidden>No platforms found. Try another search.</p>
+        </section>
+
+        <section class="quote-card">
+          <span class="quote-icon">✦</span>
+          <span class="eyebrow">A LITTLE REMINDER</span>
+          <h2>Great things take<br><span>consistent effort.</span></h2>
+          <p>Keep showing up. Your progress matters.</p>
+        </section>
+
+        <footer class="app-footer">
+          <div class="footer-brand"><span class="brand-mark">E</span> EduNest</div>
+          <p>One place. Every learning possibility.</p>
+          <small>EduNest is an independent learning-access interface and is not affiliated with the listed platforms. All trademarks belong to their respective owners.</small>
+          <span class="footer-copy">MADE FOR LEARNERS · EDUNEST</span>
+        </footer>
+      </section>
+
+      <!-- SAVED PAGE -->
+      <section class="page" id="savedPage">
+        <div class="page-intro">
+          <span class="eyebrow">YOUR PERSONAL COLLECTION</span>
+          <h1 class="page-heading">Saved <span>platforms.</span></h1>
+          <p class="page-description">Your favourite learning destinations, ready whenever you are.</p>
         </div>
-      </div>
+        <div id="savedList" class="saved-list"></div>
+        <div id="emptySaved" class="empty-state">
+          <div class="empty-heart">♡</div>
+          <h2>Your collection is waiting</h2>
+          <p>Save a platform using the heart icon in its server list. It will appear here.</p>
+        </div>
+      </section>
 
-      <div class="settings-about">
-        <div class="brand-mark">E</div>
-        <h2>EduNest</h2>
-        <p>One place. Every learning possibility.</p>
-        <span>LEARN WITHOUT LIMITS.</span>
-      </div>
-    </section>
+      <!-- SETTINGS PAGE -->
+      <section class="page" id="settingsPage">
+        <div class="page-intro">
+          <span class="eyebrow">MAKE IT YOURS</span>
+          <h1 class="page-heading">App <span>settings.</span></h1>
+          <p class="page-description">Manage your EduNest experience.</p>
+        </div>
 
-  </main>
+        <div class="settings-card">
+          <div class="settings-card-heading">PREFERENCES</div>
+          <div class="setting-row">
+            <div class="setting-icon">◐</div>
+            <div class="setting-copy">
+              <strong>Appearance</strong>
+              <small>Choose how EduNest looks</small>
+            </div>
+            <select id="themeSelect" aria-label="Choose appearance">
+              <option value="system">Automatic</option>
+              <option value="light">Light</option>
+              <option value="dark">Dark</option>
+            </select>
+          </div>
+          <div class="setting-row">
+            <div class="setting-icon">E</div>
+            <div class="setting-copy">
+              <strong>App name</strong>
+              <small>Your learning companion</small>
+            </div>
+            <span class="setting-value">EduNest</span>
+          </div>
+          <div class="setting-row">
+            <div class="setting-icon">ⓘ</div>
+            <div class="setting-copy">
+              <strong>Version</strong>
+              <small>Application information</small>
+            </div>
+            <span class="setting-value">1.0.0</span>
+          </div>
+        </div>
 
-  <!-- BOTTOM NAVIGATION -->
-  <nav class="bottom-nav">
-    <button class="nav-item active" data-page="home">
-      <span>⌂</span>
-      <small>Home</small>
-    </button>
-    <button class="nav-item" data-page="saved">
-      <span>♡</span>
-      <small>Saved</small>
-    </button>
-    <button class="nav-item" data-page="settings">
-      <span>⚙</span>
-      <small>Settings</small>
-    </button>
-  </nav>
+        <div class="settings-about">
+          <div class="about-mark">E</div>
+          <span class="eyebrow">WELCOME TO</span>
+          <h2>EduNest<span>.</span></h2>
+          <p>A thoughtful space for your learning journey.</p>
+          <div class="about-divider"></div>
+          <span class="about-motto">LEARN WITHOUT LIMITS</span>
+        </div>
+      </section>
 
-</div>
+    </main>
 
-<!-- SERVER SELECTION -->
-<div class="modal-overlay" id="serverModal">
-  <div class="server-sheet">
-    <div class="sheet-handle"></div>
-    <button class="modal-close" id="closeModal">×</button>
-
-    <span class="eyebrow">CHOOSE YOUR DESTINATION</span>
-    <h2 id="modalTitle">Physics Wallah</h2>
-    <p>Select your preferred server.</p>
-
-    <div id="serverList" class="server-list"></div>
-
-    <small class="modal-note">
-      External learning websites are provided by their respective owners.
-    </small>
+    <!-- BOTTOM NAVIGATION -->
+    <nav class="bottom-nav" aria-label="Main navigation">
+      <button class="nav-item active" type="button" data-page="home" aria-current="page">
+        <span class="nav-icon">⌂</span>
+        <small>Home</small>
+      </button>
+      <button class="nav-item" type="button" data-page="saved" aria-current="false">
+        <span class="nav-icon">♡</span>
+        <small>Saved</small>
+      </button>
+      <button class="nav-item" type="button" data-page="settings" aria-current="false">
+        <span class="nav-icon">⚙</span>
+        <small>Settings</small>
+      </button>
+    </nav>
   </div>
-</div>
 
-<script src="script.js"></script>
+  <!-- SERVER SELECTION MODAL -->
+  <div class="modal-overlay" id="serverModal" aria-hidden="true">
+    <div class="server-sheet" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="sheet-handle"></div>
+      <button class="modal-close" id="closeModal" type="button" aria-label="Close server selection">×</button>
+      <span class="eyebrow">CHOOSE YOUR DESTINATION</span>
+      <h2 id="modalTitle">Physics Wallah</h2>
+      <p>Select a server to continue to the learning platform.</p>
+      <div id="serverList" class="server-list"></div>
+      <div class="modal-footer">
+        <span class="modal-footer-icon">ⓘ</span>
+        <small>Servers open within EduNest when supported by your device.</small>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
 </body>
 </html>
