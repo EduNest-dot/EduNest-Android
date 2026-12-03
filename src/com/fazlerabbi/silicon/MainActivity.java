@@ -100,6 +100,7 @@ public class MainActivity extends Activity {
 
         webView = (WebView) findViewById(R.id.web);
         browserSubtitle = (TextView) findViewById(R.id.browserSubtitle);
+        browserSubtitle.setVisibility(View.GONE);
 
         TextView backButton = (TextView) findViewById(R.id.browserBack);
         TextView homeButton = (TextView) findViewById(R.id.browserHome);
