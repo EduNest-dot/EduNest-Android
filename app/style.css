@@ -2238,3 +2238,91 @@ body::after {
     }
 }
 
+
+
+/* EDUNEST — PLATFORM CARD LAYOUT FIX */
+
+.platform-section,
+.platform-grid {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+}
+
+.platform-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 15px;
+    margin-top: 22px;
+}
+
+.platform-card.premium-platform {
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+    padding: 20px 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 11px;
+    overflow: visible;
+    border-radius: 20px;
+    background: var(--surface);
+    color: var(--text);
+}
+
+.premium-logo {
+    width: 72px;
+    height: 72px;
+    min-width: 72px;
+    min-height: 72px;
+    flex-shrink: 0;
+    border-radius: 50%;
+}
+
+.premium-name {
+    width: 100%;
+    font-size: 19px;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.premium-description {
+    width: 100%;
+    min-height: 0;
+    font-size: 12px;
+    text-align: center;
+}
+
+.premium-tags {
+    width: 100%;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.premium-tags span {
+    white-space: nowrap;
+    font-size: 11px;
+}
+
+.premium-explore {
+    width: 100%;
+    min-height: 44px;
+    margin-top: 5px;
+    padding: 12px;
+    white-space: nowrap;
+    font-size: 13px;
+    border-radius: 12px;
+}
+
+.platform-card.premium-platform:hover {
+    transform: translateY(-3px);
+}
+
+@media (min-width: 550px) {
+    .platform-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
