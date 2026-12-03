@@ -1,31 +1,14 @@
-
-/* =========================================
-   EDUNEST PREMIUM APP
-   Navigation | Favorites | Search | Theme
-========================================= */
-
 (() => {
-  "use strict";
+"use strict";
 
-  const $ = (s, root = document) => root.querySelector(s);
-  const $$ = (s, root = document) => [...root.querySelectorAll(s)];
-
-  const KEYS = {
-    favorites: "edunest_favorites",
-    theme: "edunest_theme"
-  };
-
-  // Add your approved server URLs here later.
-  const platforms = {
-    pw: {
-      name: "Physics Wallah", logo: "PW", css: "pw",
-      servers: [
-        { name: "Server 1", url: "https://pw.delta-verse.xyz/study/batches" },
-        { name: "Server 2", url: "https://stream.aryavidya.cc/#/batches" },
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 
 const platforms = {
   pw: {
-    name: "Pee Dablu", logo: "PW", css: "pw",
+    name: "Pee Dablu",
+    logo: "PW",
+    css: "pw",
     servers: [
       { name: "Server 1", url: "https://pw.delta-verse.xyz/study/batches" },
       { name: "Server 2", url: "https://stream.aryavidya.cc/#/batches" },
@@ -34,475 +17,312 @@ const platforms = {
       { name: "Server 5", url: "" }
     ]
   },
-
-  nt: {
-    name: "NXT Toper", logo: "NT", css: "nt",
-    servers: [
-      { name: "Server 1", url: "" },
-      { name: "Server 2", url: "" }
-    ]
-  },
-
-  unacademy: {
-    name: "Unacademy", logo: "UA", css: "ua",
-    servers: [
-      { name: "Server 1", url: "" },
-      { name: "Server 2", url: "" }
-    ]
-  },
-
-  vedantu: {
-    name: "Vedantu", logo: "V", css: "ved",
-    servers: [
-      { name: "Server 1", url: "" },
-      { name: "Server 2", url: "" }
-    ]
-  },
-
-  khan: {
-    name: "Khan Academy", logo: "K", css: "khan",
-    servers: [
-      { name: "Server 1", url: "" },
-      { name: "Server 2", url: "" }
-    ]
-  },
-
-  doubtnut: {
-    name: "Doubtnut", logo: "D", css: "doubt",
-    servers: [
-      { name: "Server 1", url: "" },
-      { name: "Server 2", url: "" }
-    ]
-  },
-
-  adda: {
-    name: "Adda247", logo: "A", css: "adda",
-    servers: [
-      { name: "Server 1", url: "" },
-      { name: "Server 2", url: "" }
-    ]
-  },
-
-  ncert: {
-    name: "NCERT", logo: "N", css: "ncert",
-    servers: [
-      { name: "Server 1", url: "" },
-      { name: "Server 2", url: "" }
-    ]
-  },
-
-  more: {
-    name: "More Platforms", logo: "+", css: "more",
-    servers: [
-      { name: "Server 1", url: "" },
-      { name: "Server 2", url: "" }
-    ]
-  }
+  nt: { name: "NXT Toper", logo: "NT", css: "nt" },
+  unacademy: { name: "Unacademy", logo: "UA", css: "ua" },
+  vedantu: { name: "Vedantu", logo: "V", css: "ved" },
+  khan: { name: "Khan Academy", logo: "K", css: "khan" },
+  doubtnut: { name: "Doubtnut", logo: "D", css: "doubt" },
+  adda: { name: "Adda247", logo: "A", css: "adda" },
+  ncert: { name: "NCERT", logo: "N", css: "ncert" },
+  more: { name: "More Platforms", logo: "+", css: "more" }
 };
-   
-  const modal = $("#serverModal");
-  const modalTitle = $("#modalTitle");
-  const serverList = $("#serverList");
-  const savedList = $("#savedList");
-  const emptySaved = $("#emptySaved");
 
-  let activePlatform = null;
-  let previousFocus = null;
-
-  // SAFE STORAGE
-
-  function read(key, fallback) {
-    try {
-      const value = localStorage.getItem(key);
-      return value ? JSON.parse(value) : fallback;
-    } catch (_) {
-      return fallback;
-    }
+Object.keys(platforms).forEach(id => {
+  if (!platforms[id].servers) {
+    platforms[id].servers = [
+      { name: "Server 1", url: "" },
+      { name: "Server 2", url: "" }
+    ];
   }
+});
 
-  function save(key, value) {
-    try {
-      localStorage.setItem(key, JSON.stringify(value));
-    } catch (_) {}
-  }
+const modal = $("#serverModal");
+const serverList = $("#serverList");
+const modalTitle = $("#modalTitle");
 
-  let favorites = read(KEYS.favorites, []);
+let activePlatform = null;
+let favorites = [];
 
-  if (!Array.isArray(favorites)) favorites = [];
-
-  // HAPTIC FEEDBACK
-
-  function vibrate(ms = 12) {
-    try {
-      if (window.Native && window.Native.vibrate) {
-        window.Native.vibrate(ms);
-      } else if (navigator.vibrate) {
-        navigator.vibrate(ms);
-      }
-    } catch (_) {}
-  }
-
-  // AUTOMATIC THEME
-
-  let theme = "system";
-
+function get(key, def) {
   try {
-    theme = localStorage.getItem(KEYS.theme) || "system";
-  } catch (_) {}
-
-  function applyTheme(choice) {
-    const systemDark = window.matchMedia &&
-      window.matchMedia("(prefers-color-scheme: dark)").matches;
-
-    const dark = choice === "dark" ||
-      (choice === "system" && systemDark);
-
-    document.documentElement.dataset.theme =
-      dark ? "dark" : "light";
-
-    const select = $("#themeSelect");
-
-    if (select) select.value = choice;
+    const v = localStorage.getItem(key);
+    return v ? JSON.parse(v) : def;
+  } catch (e) {
+    return def;
   }
-
-  if (!["system", "light", "dark"].includes(theme)) {
-    theme = "system";
-  }
-
-  applyTheme(theme);
-
-  const systemTheme = window.matchMedia
-    ? window.matchMedia("(prefers-color-scheme: dark)")
-    : null;
-
-  if (systemTheme) {
-    const updateSystemTheme = () => {
-      if (theme === "system") applyTheme("system");
-    };
-
-    if (systemTheme.addEventListener) {
-      systemTheme.addEventListener("change", updateSystemTheme);
-    } else if (systemTheme.addListener) {
-      systemTheme.addListener(updateSystemTheme);
-    }
-  }
-
-  $("#themeSelect").addEventListener("change", function () {
-    theme = this.value;
-
-    try {
-      localStorage.setItem(KEYS.theme, theme);
-    } catch (_) {}
-
-    applyTheme(theme);
-    vibrate();
-  });
-
-  // THREE-TAB NAVIGATION
-
-  function showPage(name) {
-    const pages = {
-      home: $("#homePage"),
-      saved: $("#savedPage"),
-      settings: $("#settingsPage")
-    };
-
-    if (!pages[name]) return;
-
-    Object.entries(pages).forEach(([key, page]) => {
-      page.classList.toggle("active", key === name);
-    });
-
-    $$(".nav-item").forEach(button => {
-      const active = button.dataset.page === name;
-
-      button.classList.toggle("active", active);
-      button.setAttribute(
-        "aria-current",
-        active ? "page" : "false"
-      );
-    });
-
-    if (name === "saved") renderFavorites();
-
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  }
-
-  $$(".nav-item").forEach(button => {
-    button.addEventListener("click", () => {
-      showPage(button.dataset.page);
-      vibrate();
-    });
-  });
-
-  // EXPLORE BUTTON
-
-  $("#exploreButton").addEventListener("click", () => {
-    $("#platformGrid").scrollIntoView({
-      behavior: "smooth",
-      block: "start"
-    });
-
-    vibrate();
-  });
-
-  // FAVORITES
-
-  function isFavorite(id) {
-    return favorites.includes(id);
-  }
-
-  function toggleFavorite(id) {
-    if (isFavorite(id)) {
-      favorites = favorites.filter(item => item !== id);
-    } else {
-      favorites.push(id);
-    }
-
-    save(KEYS.favorites, favorites);
-
-    renderFavorites();
-    renderServers();
-
-    vibrate(18);
-  }
-
-  function renderFavorites() {
-    if (!savedList || !emptySaved) return;
-
-    savedList.textContent = "";
-
-    const valid = favorites.filter(id => platforms[id]);
-
-    emptySaved.hidden = valid.length > 0;
-
-    valid.forEach(id => {
-      const platform = platforms[id];
-
-      const item = document.createElement("div");
-      item.className = "saved-item";
-
-      const logo = document.createElement("span");
-      logo.className = "platform-logo " + platform.css;
-      logo.textContent = platform.logo;
-
-      const info = document.createElement("div");
-
-      const title = document.createElement("strong");
-      title.textContent = platform.name;
-
-      const subtitle = document.createElement("small");
-      subtitle.textContent = "Saved learning platform";
-
-      info.append(title, subtitle);
-
-      const open = document.createElement("button");
-      open.textContent = "›";
-      open.setAttribute("aria-label", "Open " + platform.name);
-
-      open.addEventListener("click", () => {
-        openPlatform(id);
-      });
-
-      const remove = document.createElement("button");
-      remove.textContent = "♥";
-      remove.setAttribute("aria-label", "Remove favorite");
-
-      remove.addEventListener("click", () => {
-        toggleFavorite(id);
-      });
-
-      item.append(logo, info, open, remove);
-      savedList.appendChild(item);
-    });
-  }
-
-  // SERVER SELECTION
-
-  function openPlatform(id, trigger) {
-    const platform = platforms[id];
-
-    if (!platform) return;
-
-    activePlatform = id;
-    previousFocus = trigger || document.activeElement;
-
-    modalTitle.textContent = platform.name;
-
-    renderServers();
-
-    modal.classList.add("active");
-    modal.setAttribute("aria-hidden", "false");
-
-    document.body.style.overflow = "hidden";
-
-    vibrate(15);
-
-    const first = $(".server-option", serverList);
-
-    if (first) first.focus();
-  }
-
-  function renderServers() {
-    if (!activePlatform) return;
-
-    const platform = platforms[activePlatform];
-
-    serverList.textContent = "";
-
-    platform.servers.forEach((server, index) => {
-      const row = document.createElement("div");
-      row.className = "server-row";
-
-      const open = document.createElement("button");
-
-      open.type = "button";
-      open.className = "server-option";
-
-      const name = document.createElement("span");
-      name.textContent = server.name;
-
-      const arrow = document.createElement("span");
-      arrow.textContent = "↗";
-
-      open.append(name, arrow);
-
-      open.addEventListener("click", () => {
-        openServer(activePlatform, index);
-      });
-
-      const favorite = document.createElement("button");
-
-      favorite.type = "button";
-      favorite.className = "server-save";
-      favorite.textContent = isFavorite(activePlatform) ? "♥" : "♡";
-
-      favorite.setAttribute("aria-label", "Toggle saved platform");
-
-      favorite.addEventListener("click", () => {
-        toggleFavorite(activePlatform);
-      });
-
-      row.append(open, favorite);
-      serverList.appendChild(row);
-    });
-  }
-
-  // CLOSE SERVER MODAL
-
-  function closeModal() {
-    modal.classList.remove("active");
-    modal.setAttribute("aria-hidden", "true");
-
-    document.body.style.overflow = "";
-
-    if (previousFocus && previousFocus.focus) {
-      previousFocus.focus();
-    }
-  }
-
-  $("#closeModal").addEventListener("click", closeModal);
-
-  modal.addEventListener("click", event => {
-    if (event.target === modal) closeModal();
-  });
-
-  document.addEventListener("keydown", event => {
-    if (
-      event.key === "Escape" &&
-      modal.classList.contains("active")
-    ) {
-      closeModal();
-    }
-  });
-
-  // SAME-WINDOW WEBVIEW NAVIGATION
-
-  function openServer(platformId, index) {
-    const platform = platforms[platformId];
-    const server = platform && platform.servers[index];
-
-    if (!server || !server.url) {
-      alert(
-        "This server link has not been added yet. Please add its approved URL first."
-      );
-      return;
-    }
-
-    let destination;
-
-    try {
-      destination = new URL(server.url);
-
-      if (
-        destination.protocol !== "https:" &&
-        destination.protocol !== "http:"
-      ) {
-        throw new Error("Unsupported URL protocol");
-      }
-    } catch (_) {
-      alert("This server URL is invalid.");
-      return;
-    }
-
-    closeModal();
-
-    // Same-window navigation allows the Android WebView
-    // to keep the destination inside the EduNest app.
-    window.location.assign(destination.href);
-  }
-
-  // PLATFORM EVENTS
-
-  $$(".platform-card").forEach(card => {
-    card.addEventListener("click", () => {
-      openPlatform(card.dataset.platform, card);
-    });
-  });
-
-  // LIVE PLATFORM SEARCH
-
-  function filterPlatforms(query) {
-    const search = query.trim().toLowerCase();
-    let count = 0;
-
-    $$(".platform-card").forEach(card => {
-      const name = $("strong", card).textContent.toLowerCase();
-      const visible = !search || name.includes(search);
-
-      card.hidden = !visible;
-
-      if (visible) count++;
-    });
-
-    $("#platformCount").textContent =
-      String(count).padStart(2, "0") + " PLATFORMS";
-  }
-
-  $("#platformSearch").addEventListener("input", function () {
-    filterPlatforms(this.value);
-  });
-
-  // PROFILE SHORTCUT
-
-  $("#profileButton").addEventListener("click", () => {
-    showPage("settings");
-    vibrate();
-  });
-
-  // INITIALIZE
-
-  renderFavorites();
-  showPage("home");
-
-  // Public app information
-  window.EduNest = {
-    version: "1.0.0",
-    platforms: Object.keys(platforms),
-    openPlatform
+}
+
+function set(key, value) {
+  try {
+    localStorage.setItem(key, JSON.stringify(value));
+  } catch (e) {}
+}
+
+favorites = get("edunest_favorites", []);
+if (!Array.isArray(favorites)) favorites = [];
+
+function showPage(name) {
+  const pages = {
+    home: $("#homePage"),
+    saved: $("#savedPage"),
+    settings: $("#settingsPage")
   };
 
-  console.log("EduNest initialized successfully.");
+  if (!pages[name]) return;
+
+  Object.entries(pages).forEach(([key, page]) => {
+    page.classList.toggle("active", key === name);
+  });
+
+  $$(".nav-item").forEach(button => {
+    const active = button.dataset.page === name;
+    button.classList.toggle("active", active);
+    button.setAttribute("aria-current", active ? "page" : "false");
+  });
+
+  if (name === "saved") renderFavorites();
+  window.scrollTo(0, 0);
+}
+
+function isSaved(id) {
+  return favorites.includes(id);
+}
+
+function renderFavorites() {
+  const list = $("#savedList");
+  const empty = $("#emptySaved");
+
+  list.replaceChildren();
+
+  const ids = favorites.filter(id => platforms[id]);
+  empty.hidden = ids.length > 0;
+
+  ids.forEach(id => {
+    const platform = platforms[id];
+    const row = document.createElement("div");
+    row.className = "saved-item";
+
+    const logo = document.createElement("i");
+    logo.className = "logo " + platform.css;
+    logo.textContent = platform.logo;
+
+    const copy = document.createElement("div");
+    copy.className = "saved-copy";
+
+    const title = document.createElement("b");
+    title.textContent = platform.name;
+
+    const small = document.createElement("small");
+    small.textContent = "Saved learning platform";
+
+    copy.append(title, small);
+
+    const open = document.createElement("button");
+    open.type = "button";
+    open.textContent = "↗";
+    open.addEventListener("click", () => openPlatform(id));
+
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.textContent = "♥";
+    remove.addEventListener("click", () => toggleFavorite(id));
+
+    row.append(logo, copy, open, remove);
+    list.append(row);
+  });
+}
+
+function toggleFavorite(id) {
+  favorites = isSaved(id)
+    ? favorites.filter(x => x !== id)
+    : [...favorites, id];
+
+  set("edunest_favorites", favorites);
+  renderFavorites();
+
+  if (activePlatform) renderServers();
+}
+
+function renderServers() {
+  serverList.replaceChildren();
+
+  const platform = platforms[activePlatform];
+
+  platform.servers.forEach((server, index) => {
+    const row = document.createElement("div");
+    row.className = "server-row";
+
+    const open = document.createElement("button");
+    open.type = "button";
+    open.className = "server-option";
+
+    const name = document.createElement("span");
+    name.textContent = server.name;
+
+    const arrow = document.createElement("span");
+    arrow.textContent = "↗";
+
+    open.append(name, arrow);
+    open.addEventListener("click", () => openServer(index));
+
+    const save = document.createElement("button");
+    save.type = "button";
+    save.className = "server-save";
+    save.textContent = isSaved(activePlatform) ? "♥" : "♡";
+    save.setAttribute("aria-label", "Save platform");
+    save.addEventListener("click", () => toggleFavorite(activePlatform));
+
+    row.append(open, save);
+    serverList.append(row);
+  });
+}
+
+function openPlatform(id) {
+  if (!platforms[id]) return;
+
+  activePlatform = id;
+  modalTitle.textContent = platforms[id].name;
+
+  renderServers();
+
+  modal.classList.add("active");
+  modal.setAttribute("aria-hidden", "false");
+  document.body.style.overflow = "hidden";
+}
+
+function closeModal() {
+  modal.classList.remove("active");
+  modal.setAttribute("aria-hidden", "true");
+  document.body.style.overflow = "";
+}
+
+function openServer(index) {
+  const server = platforms[activePlatform].servers[index];
+
+  if (!server.url) {
+    alert("This server link has not been added yet. Please add its approved URL first.");
+    return;
+  }
+
+  let url;
+
+  try {
+    url = new URL(server.url);
+
+    if (!["http:", "https:"].includes(url.protocol)) {
+      throw Error();
+    }
+  } catch (e) {
+    alert("This server URL is invalid.");
+    return;
+  }
+
+  closeModal();
+  window.location.href = url.href;
+}
+
+// Platform cards click handler
+$("#platformGrid").addEventListener("click", event => {
+  const card = event.target.closest(".platform-card");
+
+  if (card && $("#platformGrid").contains(card)) {
+    openPlatform(card.dataset.platform);
+  }
+});
+
+// Bottom navigation
+$$(".nav-item").forEach(button => {
+  button.addEventListener("click", () => {
+    showPage(button.dataset.page);
+  });
+});
+
+// Explore button
+$("#exploreButton").addEventListener("click", () => {
+  $("#platformSection").scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
+});
+
+// Profile button
+$("#profileButton").addEventListener("click", () => {
+  showPage("settings");
+});
+
+// Home logo
+$("#brandHome").addEventListener("click", event => {
+  event.preventDefault();
+  showPage("home");
+});
+
+// Modal controls
+$("#closeModal").addEventListener("click", closeModal);
+
+modal.addEventListener("click", event => {
+  if (event.target === modal) closeModal();
+});
+
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape" && modal.classList.contains("active")) {
+    closeModal();
+  }
+});
+
+// Search
+$("#platformSearch").addEventListener("input", event => {
+  const query = event.target.value.trim().toLowerCase();
+  let count = 0;
+
+  $$(".platform-card").forEach(card => {
+    const visible = card.textContent.toLowerCase().includes(query);
+    card.hidden = !visible;
+    if (visible) count++;
+  });
+
+  $("#platformCount").textContent =
+    String(count).padStart(2, "0") + " PLATFORMS";
+});
+
+// Theme settings
+const theme = $("#themeSelect");
+let choice = get("edunest_theme", "system");
+
+if (!["system", "light", "dark"].includes(choice)) {
+  choice = "system";
+}
+
+function applyTheme(value) {
+  const dark =
+    value === "dark" ||
+    (
+      value === "system" &&
+      window.matchMedia &&
+      window.matchMedia("(prefers-color-scheme: dark)").matches
+    );
+
+  document.documentElement.dataset.theme = dark ? "dark" : "light";
+  theme.value = value;
+}
+
+theme.addEventListener("change", () => {
+  choice = theme.value;
+  set("edunest_theme", choice);
+  applyTheme(choice);
+});
+
+applyTheme(choice);
+
+// Initialize
+renderFavorites();
+showPage("home");
+
+window.EduNest = {
+  version: "1.0.1",
+  platforms: Object.keys(platforms),
+  openPlatform
+};
+
+console.log("EduNest initialized successfully");
 
 })();
-  
