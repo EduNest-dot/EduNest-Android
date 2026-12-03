@@ -22,77 +22,84 @@
       servers: [
         { name: "Server 1", url: "https://pw.delta-verse.xyz/study/batches" },
         { name: "Server 2", url: "https://stream.aryavidya.cc/#/batches" },
-        { name: "Server 3", url: "" },
-        { name: "Server 4", url: "" },
-        { name: "Server 5", url: "" }
-      ]
-    },
-    unacademy: {
-      name: "Unacademy", logo: "UA", css: "ua",
-      servers: [
-        { name: "Server 1", url: "" },
-        { name: "Server 2", url: "" },
-        { name: "Server 3", url: "" },
-        { name: "Server 4", url: "" },
-        { name: "Server 5", url: "" }
-      ]
-    },
-    vedantu: {
-      name: "Vedantu", logo: "V", css: "ved",
-      servers: [
-        { name: "Server 1", url: "" },
-        { name: "Server 2", url: "" },
-        { name: "Server 3", url: "" },
-        { name: "Server 4", url: "" },
-        { name: "Server 5", url: "" }
-      ]
-    },
-    khan: {
-      name: "Khan Academy", logo: "K", css: "khan",
-      servers: [
-        { name: "Server 1", url: "" },
-        { name: "Server 2", url: "" },
-        { name: "Server 3", url: "" },
-        { name: "Server 4", url: "" },
-        { name: "Server 5", url: "" }
-      ]
-    },
-    doubtnut: {
-      name: "Doubtnut", logo: "D", css: "doubt",
-      servers: [
-        { name: "Server 1", url: "" },
-        { name: "Server 2", url: "" },
-        { name: "Server 3", url: "" },
-        { name: "Server 4", url: "" },
-        { name: "Server 5", url: "" }
-      ]
-    },
-    adda: {
-      name: "Adda247", logo: "A", css: "adda",
-      servers: [
-        { name: "Server 1", url: "" },
-        { name: "Server 2", url: "" },
-        { name: "Server 3", url: "" },
-        { name: "Server 4", url: "" },
-        { name: "Server 5", url: "" }
-      ]
-    },
-    ncert: {
-      name: "NCERT", logo: "N", css: "ncert",
-      servers: [
-        { name: "Official NCERT", url: "" },
-        { name: "Textbooks", url: "" },
-        { name: "Resources", url: "" }
-      ]
-    },
-    more: {
-      name: "More Platforms", logo: "+", css: "more",
-      servers: [
-        { name: "Coming soon", url: "" }
-      ]
-    }
-  };
 
+const platforms = {
+  pw: {
+    name: "Pee Dablu", logo: "PW", css: "pw",
+    servers: [
+      { name: "Server 1", url: "https://pw.delta-verse.xyz/study/batches" },
+      { name: "Server 2", url: "https://stream.aryavidya.cc/#/batches" },
+      { name: "Server 3", url: "" },
+      { name: "Server 4", url: "" },
+      { name: "Server 5", url: "" }
+    ]
+  },
+
+  nt: {
+    name: "NXT Toper", logo: "NT", css: "nt",
+    servers: [
+      { name: "Server 1", url: "" },
+      { name: "Server 2", url: "" }
+    ]
+  },
+
+  unacademy: {
+    name: "Unacademy", logo: "UA", css: "ua",
+    servers: [
+      { name: "Server 1", url: "" },
+      { name: "Server 2", url: "" }
+    ]
+  },
+
+  vedantu: {
+    name: "Vedantu", logo: "V", css: "ved",
+    servers: [
+      { name: "Server 1", url: "" },
+      { name: "Server 2", url: "" }
+    ]
+  },
+
+  khan: {
+    name: "Khan Academy", logo: "K", css: "khan",
+    servers: [
+      { name: "Server 1", url: "" },
+      { name: "Server 2", url: "" }
+    ]
+  },
+
+  doubtnut: {
+    name: "Doubtnut", logo: "D", css: "doubt",
+    servers: [
+      { name: "Server 1", url: "" },
+      { name: "Server 2", url: "" }
+    ]
+  },
+
+  adda: {
+    name: "Adda247", logo: "A", css: "adda",
+    servers: [
+      { name: "Server 1", url: "" },
+      { name: "Server 2", url: "" }
+    ]
+  },
+
+  ncert: {
+    name: "NCERT", logo: "N", css: "ncert",
+    servers: [
+      { name: "Server 1", url: "" },
+      { name: "Server 2", url: "" }
+    ]
+  },
+
+  more: {
+    name: "More Platforms", logo: "+", css: "more",
+    servers: [
+      { name: "Server 1", url: "" },
+      { name: "Server 2", url: "" }
+    ]
+  }
+};
+   
   const modal = $("#serverModal");
   const modalTitle = $("#modalTitle");
   const serverList = $("#serverList");
