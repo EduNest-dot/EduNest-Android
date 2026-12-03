@@ -2064,3 +2064,177 @@ body::after {
     transition-duration: .01ms !important;
   }
 }
+
+
+/* =====================================
+   EDUNEST PREMIUM PLATFORM CARDS
+===================================== */
+
+.platform-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin-top: 24px;
+}
+
+.platform-card.premium-platform {
+    width: 100%;
+    min-width: 0;
+    min-height: 310px;
+    padding: 24px 14px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 13px;
+    text-align: center;
+    border: 1px solid rgba(35, 45, 35, 0.10);
+    border-radius: 22px;
+    background: #fffdf8;
+    box-shadow: 0 7px 22px rgba(30, 35, 25, 0.07);
+    cursor: pointer;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.platform-card.premium-platform:active {
+    transform: scale(0.97);
+}
+
+@media (hover: hover) {
+    .platform-card.premium-platform:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 13px 28px rgba(30, 35, 25, 0.12);
+    }
+}
+
+.premium-logo {
+    width: 76px;
+    height: 76px;
+    min-height: 76px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 27px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    color: #fff;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+}
+
+.premium-logo.pw {
+    background: linear-gradient(135deg, #673ab7, #30206d);
+}
+
+.premium-logo.nt {
+    background: linear-gradient(135deg, #ed7b35, #bd3b22);
+}
+
+.premium-logo.ua {
+    background: linear-gradient(135deg, #159b83, #086b61);
+}
+
+.premium-logo.ved {
+    background: linear-gradient(135deg, #2879ed, #1645a8);
+}
+
+.premium-logo.khan {
+    background: linear-gradient(135deg, #21a875, #08754b);
+}
+
+.premium-logo.doubt {
+    background: linear-gradient(135deg, #ed9a31, #c85a13);
+}
+
+.premium-logo.adda {
+    background: linear-gradient(135deg, #e84c58, #a91e37);
+}
+
+.premium-logo.ncert {
+    background: linear-gradient(135deg, #3478c9, #17447f);
+}
+
+.premium-logo.more {
+    background: linear-gradient(135deg, #68717e, #303945);
+}
+
+.premium-name {
+    display: block;
+    color: #242820;
+    font-size: 17px;
+    font-weight: 800;
+    line-height: 1.3;
+}
+
+.premium-description {
+    display: block;
+    color: #77786f;
+    font-size: 12px;
+    line-height: 1.5;
+    min-height: 36px;
+}
+
+.premium-tags {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+}
+
+.premium-tags span {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 9px;
+    border-radius: 30px;
+    background: #f0f1e9;
+    color: #52594b;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.premium-explore {
+    width: 100%;
+    margin-top: auto;
+    padding: 11px 12px;
+    border-radius: 12px;
+    background: #247c4b;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.premium-explore b {
+    font-size: 16px;
+}
+
+@media (max-width: 360px) {
+    .platform-grid {
+        gap: 11px;
+    }
+
+    .platform-card.premium-platform {
+        padding: 19px 9px 15px;
+        min-height: 300px;
+    }
+
+    .premium-logo {
+        width: 66px;
+        height: 66px;
+        min-height: 66px;
+        font-size: 23px;
+    }
+
+    .premium-name {
+        font-size: 15px;
+    }
+
+    .premium-tags span {
+        font-size: 9px;
+        padding: 5px 7px;
+    }
+}
+
