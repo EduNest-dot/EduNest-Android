@@ -436,14 +436,9 @@ public class MainActivity extends Activity {
     private class ChromeClient extends WebChromeClient {
 
         @Override
-        public void onReceivedTitle(WebView view, String title) {
-            super.onReceivedTitle(view, title);
-
-            if (browserSubtitle != null
-                    && title != null && !title.trim().isEmpty()) {
-                browserSubtitle.setText(title);
-            }
-        }
+public void onReceivedTitle(WebView view, String title) {
+    super.onReceivedTitle(view, title);
+}
 
         @Override
         public void onPermissionRequest(
